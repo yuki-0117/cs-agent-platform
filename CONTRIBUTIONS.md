@@ -1,12 +1,22 @@
 # 組員分工
 
-> ⚠️ 繳交前請填入真實姓名、學號與實際負責內容，並刪除這行提示。
+# 分工說明
 
-| 組員 | 學號 | 負責部分 | 主要檔案 |
-|---|---|---|---|
-| 張慈祐 | （請填） | 專案架構、agent loop、MCP server、整合與發表 | `app/agent/`、`mcp_server/`、`app/platform.py` |
-| （組員 2） | | RAG 知識庫、評估集、自我改進 | `data/kb/`、`eval/`、`improve/`、`docs/EVAL.md` |
-| （組員 3） | | 容器化、CI、K8s、監測 | `Dockerfile`、`compose.yaml`、`.github/`、`k8s/`、`monitoring/` |
-| （組員 4） | | 護欄與紅隊、治理文件、Demo 網頁、影片 | `app/guardrails.py`、`eval/run_redteam.py`、`docs/GOVERNANCE.md`、`app/static/` |
+本專案由一人獨立完成。
 
-可用 `git shortlog -sn` 佐證各自的 commit。
+| 成員 | 學號 | 負責部分 |
+|---|---|---|
+| 張慈祐 | S13490062 | 全部：需求與情境設定、Agent loop、自建 MCP server、RAG 與評估、自我改進、護欄與紅隊測試、容器化與 CI、K8s、監測、文件、發表 |
+
+## 各部分對應檔案
+
+| 項目 | 主要檔案 |
+|---|---|
+| S1 Agent 與工具 | `app/agent/`、`mcp_server/` |
+| S2 RAG 與評估 | `app/rag/`、`data/kb/`、`eval/` |
+| S3 自我改進 | `improve/`、`skills/cs-knowledge/rules/` |
+| S4 容器化與 CI | `Dockerfile`、`compose.yaml`、`.github/workflows/` |
+| S5 文件 | `README.md`、`docs/` |
+| 加分項目 | `app/multiagent/`、`k8s/`、`monitoring/`、`eval/run_redteam.py` |
+
+開發過程中使用 AI 工具協助，詳見 [`docs/AI_USAGE.md`](docs/AI_USAGE.md)。
