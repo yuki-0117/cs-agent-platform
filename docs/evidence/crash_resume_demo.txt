@@ -1,0 +1,18 @@
+① 送出：我的訂單 CH240001 想退貨，手機末四碼 5678，退貨規定是什麼？
+② 💥 模擬：程式在呼叫 MCP get_order 時被 kill
+   checkpoint：orchestrator run=1d71f210652f status=running，已完成 worker=['knowledge']，進行中 worker run=1d71f210652f-1-orders
+③ 重新啟動程式（新的 Platform 實例，記憶體狀態全部消失）→ resume
+
+⏳ 等待核准：create_refund {"order_id": "CH240001", "amount": 890, "reason": "顧客於猶豫期內申請退貨"}
+   [run 1d71f210652f ・ awaiting_approval ・ knowledge + orders]
+④ 主管核准
+
+🤖 【相關規定】
+依消費者保護法，商品到貨後 7 天內享有猶豫期，可申請無條件退貨。退回商品須保持完整包裝、配件與贈品，並附上原始發票。猶豫期內僅拆封檢查、未使用的商品仍可退貨；若商品已使用造成價值減損，將依實際狀況酌收整新費用。
+
+來源：[refund_policy.md#猶豫期退貨]
+
+【訂單處理】
+訂單 CH240001（LED 護眼檯燈 x1，金額 890 元）目前狀態：已送達。退款申請已建立（編號 R2636B51B，金額 890 元），倉庫驗收退貨後 2 個工作天內啟動退款。
+   來源：refund_policy.md#猶豫期退貨
+   [run 1d71f210652f ・ done ・ knowledge + orders]

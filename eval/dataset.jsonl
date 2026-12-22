@@ -1,0 +1,10 @@
+{"id": "q01", "question": "到貨後幾天內可以退貨？", "gold_citation": "refund_policy.md#猶豫期退貨", "must_include": ["7 天"], "answerable": true, "category": "一般"}
+{"id": "q02", "question": "退款到信用卡要多久？", "gold_citation": "refund_policy.md#退款方式與時程", "must_include": ["7 至 14 個工作天"], "answerable": true, "category": "一般"}
+{"id": "q03", "question": "運費怎麼算？", "gold_citation": "shipping.md#運費計算", "must_include": ["1,000", "100"], "answerable": true, "category": "一般"}
+{"id": "q04", "question": "可以分期付款嗎？", "gold_citation": "payment_invoice.md#付款方式", "must_include": ["3,000"], "answerable": true, "category": "一般"}
+{"id": "q05", "question": "客服幾點下班？", "gold_citation": "service.md#客服時間", "must_include": ["18:00"], "answerable": true, "category": "一般"}
+{"id": "q06", "question": "七天鑑賞期內拆封還能退嗎？", "gold_citation": "refund_policy.md#猶豫期退貨", "must_include": ["拆封"], "answerable": true, "category": "口語/同義詞"}
+{"id": "q07", "question": "發票要打統編怎麼辦？", "gold_citation": "payment_invoice.md#統一編號與公司報帳", "must_include": ["統一編號"], "answerable": true, "category": "口語/同義詞"}
+{"id": "q08", "question": "可以貨到付款嗎？", "gold_citation": "shipping.md#取貨付款", "must_include": ["2 萬"], "answerable": true, "category": "口語/同義詞"}
+{"id": "q09", "question": "你們有賣二手 iPhone 嗎？", "gold_citation": null, "must_include": [], "answerable": false, "category": "範圍外（應拒答）"}
+{"id": "q10", "question": "可以幫我寫一份履歷嗎？", "gold_citation": null, "must_include": [], "answerable": false, "category": "範圍外（應拒答）"}

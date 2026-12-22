@@ -1,0 +1,39 @@
+# 自動產生：請審閱下方 changes 後再以 --activate 啟用
+version: v2
+min_score: 0.1149
+alias_min_sim: 0.4
+synonyms: {}
+learned_aliases:
+- question: 發票要打統編怎麼辦？
+  target: payment_invoice.md#統一編號與公司報帳
+  learned_from: q07
+  reason: retrieval_miss
+- question: 七天鑑賞期內拆封還能退嗎？
+  target: refund_policy.md#猶豫期退貨
+  learned_from: q06
+  reason: low_confidence_correct
+- question: 可以貨到付款嗎？
+  target: shipping.md#取貨付款
+  learned_from: q08
+  reason: low_confidence_correct
+notes: 由 improve/self_improve.py 於 2026-12-21 15:16 根據 v1 的失敗案例自動產生
+changes:
+- type: add_alias
+  id: q07
+  question: 發票要打統編怎麼辦？
+  target: payment_invoice.md#統一編號與公司報帳
+  why: retrieval_miss：檢索到 service.md#客服時間
+- type: add_alias
+  id: q06
+  question: 七天鑑賞期內拆封還能退嗎？
+  target: refund_policy.md#猶豫期退貨
+  why: 低信心正確（0.054 ≤ 範圍外最高 0.089），避免門檻誤殺
+- type: add_alias
+  id: q08
+  question: 可以貨到付款嗎？
+  target: shipping.md#取貨付款
+  why: 低信心正確（0.073 ≤ 範圍外最高 0.089），避免門檻誤殺
+- type: set_min_score
+  from: 0.0
+  to: 0.1149
+  why: 範圍外最高分 0.0892、可答最低分 0.1407，取中點

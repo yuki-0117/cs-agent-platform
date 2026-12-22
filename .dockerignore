@@ -1,0 +1,13 @@
+.git
+.github
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+data/runtime
+data/failures
+docs
+tests
+k8s
+monitoring
+*.md

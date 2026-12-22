@@ -1,0 +1,83 @@
+# 一行啟動：docker compose up --build
+#   http://localhost:8000          客服 Demo 網頁
+#   http://localhost:8100/healthz  自建 MCP server
+# 加上監測：docker compose --profile monitoring up --build
+#   http://localhost:3000  Grafana（admin / admin）  http://localhost:9090  Prometheus
+# 加上本機 LLM：docker compose --profile llm up --build（並在 .env 設定 LLM_PROVIDER=openai）
+
+name: cs-agent-platform
+
+services:
+  mcp:
+    build: .
+    image: cs-agent-platform:latest
+    command: ["python", "-m", "mcp_server", "--http", "--port", "8100"]
+    environment:
+      PORT: "8100"
+      MCP_DB: /data/orders.sqlite
+    volumes:
+      - mcp-data:/data
+    ports:
+      - "8100:8100"
+    restart: unless-stopped
+
+  api:
+    build: .
+    image: cs-agent-platform:latest
+    depends_on:
+      mcp:
+        condition: service_healthy
+    environment:
+      PORT: "8000"
+      MCP_TRANSPORT: http
+      MCP_URL: http://mcp:8100/mcp
+      LLM_PROVIDER: ${LLM_PROVIDER:-offline}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      AGENT_MODE: ${AGENT_MODE:-multi}
+      MAX_STEPS: ${MAX_STEPS:-6}
+      GUARDRAILS: ${GUARDRAILS:-on}
+    volumes:
+      - api-data:/data
+      - ./docs/evidence:/app/docs/evidence:ro
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: ["monitoring"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on: [api]
+
+  grafana:
+    image: grafana/grafana:11.3.1
+    profiles: ["monitoring"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
+    depends_on: [prometheus]
+
+  ollama:
+    image: ollama/ollama:0.5.4
+    profiles: ["llm"]
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+
+volumes:
+  mcp-data:
+  api-data:
+  ollama:

@@ -1,0 +1,8 @@
+{"ts": "2026-12-21T15:16:11+0800", "event": "orchestrator_plan", "run_id": "e6bef8ae7c79", "plan": [{"worker": "knowledge", "input": "到貨後幾天內可以退貨？"}]}
+{"ts": "2026-12-21T15:16:11+0800", "event": "run_start", "run_id": "e6bef8ae7c79-0-knowledge", "agent": "knowledge-worker", "user": "到貨後幾天內可以退貨？"}
+{"ts": "2026-12-21T15:16:11+0800", "event": "tool_call", "run_id": "e6bef8ae7c79-0-knowledge", "agent": "knowledge-worker", "tool": "search_kb", "args": {"query": "到貨後幾天內可以退貨？"}, "status": "ok", "approved_by": null}
+{"ts": "2026-12-21T15:16:11+0800", "event": "run_end", "run_id": "e6bef8ae7c79-0-knowledge", "agent": "knowledge-worker", "status": "done", "steps": 2, "latency_s": 0.0055}
+{"ts": "2026-12-21T15:16:11+0800", "event": "orchestrator_done", "run_id": "e6bef8ae7c79", "workers": ["knowledge"]}
+{"ts": "2026-12-21T15:16:11+0800", "event": "orchestrator_plan", "run_id": "02bc56518e7c", "plan": [{"worker": "knowledge", "input": "退貨規定與猶豫期"}, {"worker": "orders", "input": "我的訂單 CH240002 想退貨，手機末四碼 5678，退貨規定是什麼？"}]}
+{"ts": "2026-12-21T15:16:11+0800", "event": "run_start", "run_id": "02bc56518e7c-0-knowledge", "agent": "knowledge-worker", "user": "退貨規定與猶豫期"}
+{"ts": "2026-12-21T15:16:11+0800", "event": "tool_call", "run_id": "02bc56518e7c-0-knowledge", "agent": "knowledge-worker", "tool": "search_kb", "args": {"query": "退貨規定與猶豫期"}, "status": "ok", "approved_by": null}

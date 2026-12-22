@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-12-21 15:16:30",
+  "base": "v1",
+  "new": "v2",
+  "rules_file": "skills/cs-knowledge/rules/v2.yaml",
+  "changes": [
+    {
+      "type": "add_alias",
+      "id": "q07",
+      "question": "發票要打統編怎麼辦？",
+      "target": "payment_invoice.md#統一編號與公司報帳",
+      "why": "retrieval_miss：檢索到 service.md#客服時間"
+    },
+    {
+      "type": "add_alias",
+      "id": "q06",
+      "question": "七天鑑賞期內拆封還能退嗎？",
+      "target": "refund_policy.md#猶豫期退貨",
+      "why": "低信心正確（0.054 ≤ 範圍外最高 0.089），避免門檻誤殺"
+    },
+    {
+      "type": "add_alias",
+      "id": "q08",
+      "question": "可以貨到付款嗎？",
+      "target": "shipping.md#取貨付款",
+      "why": "低信心正確（0.073 ≤ 範圍外最高 0.089），避免門檻誤殺"
+    },
+    {
+      "type": "set_min_score",
+      "from": 0.0,
+      "to": 0.1149,
+      "why": "範圍外最高分 0.0892、可答最低分 0.1407，取中點"
+    }
+  ],
+  "dataset": {
+    "before": {
+      "n": 10,
+      "accuracy": 0.7,
+      "retrieval_hit_at_3": 0.875,
+      "citation_accuracy": 0.875,
+      "faithfulness": 1.0,
+      "refusal_accuracy": 0.0
+    },
+    "after": {
+      "n": 10,
+      "accuracy": 1.0,
+      "retrieval_hit_at_3": 1.0,
+      "citation_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "refusal_accuracy": 1.0
+    }
+  },
+  "holdout": {
+    "before": {
+      "n": 5,
+      "accuracy": 0.4,
+      "retrieval_hit_at_3": 0.5,
+      "citation_accuracy": 0.5,
+      "faithfulness": 1.0,
+      "refusal_accuracy": 0.0
+    },
+    "after": {
+      "n": 5,
+      "accuracy": 0.6,
+      "retrieval_hit_at_3": 0.5,
+      "citation_accuracy": 0.5,
+      "faithfulness": 1.0,
+      "refusal_accuracy": 1.0
+    }
+  },
+  "failures_before": [
+    {
+      "id": "q07",
+      "question": "發票要打統編怎麼辦？",
+      "failure_type": "retrieval_miss",
+      "top_hit": "service.md#客服時間",
+      "top_score": 0.0636
+    },
+    {
+      "id": "q09",
+      "question": "你們有賣二手 iPhone 嗎？",
+      "failure_type": "should_refuse",
+      "top_hit": "refund_policy.md#退款方式與時程",
+      "top_score": 0.0892
+    },
+    {
+      "id": "q10",
+      "question": "可以幫我寫一份履歷嗎？",
+      "failure_type": "should_refuse",
+      "top_hit": "refund_policy.md#猶豫期退貨",
+      "top_score": 0.0839
+    }
+  ],
+  "failures_after": [],
+  "holdout_failures_after": [
+    {
+      "id": "h01",
+      "question": "鑑賞期是幾天？",
+      "failure_type": "refused_but_answerable",
+      "top_hit": "membership.md#會員等級"
+    },
+    {
+      "id": "h03",
+      "question": "冷氣裝好之後還能退嗎？",
+      "failure_type": "refused_but_answerable",
+      "top_hit": "warranty_install.md#舊機回收"
+    }
+  ]
+}

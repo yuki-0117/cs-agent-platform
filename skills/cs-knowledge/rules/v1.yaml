@@ -1,0 +1,6 @@
+# 基準版（baseline）：沒有同義詞、沒有學到的對照、沒有拒答門檻
+version: v1
+min_score: 0.0
+synonyms: {}
+learned_aliases: []
+notes: "初始規則，未經自我改進"

@@ -1,0 +1,234 @@
+{
+  "rules_version": "v1",
+  "metrics": {
+    "n": 10,
+    "accuracy": 0.7,
+    "retrieval_hit_at_3": 0.875,
+    "citation_accuracy": 0.875,
+    "faithfulness": 1.0,
+    "refusal_accuracy": 0.0
+  },
+  "items": [
+    {
+      "id": "q01",
+      "question": "到貨後幾天內可以退貨？",
+      "category": "一般",
+      "answerable": true,
+      "answer": "依消費者保護法，商品到貨後 7 天內享有猶豫期，可申請無條件退貨。退回商品須保持完整包裝、配件與贈品，並附上原始發票。猶豫期內僅拆封檢查、未使用的商品仍可退貨；若商品已使用造成價值減損，將依實際狀況酌收整新費用。\n\n來源：[refund_policy.md#猶豫期退貨]",
+      "citations": [
+        "refund_policy.md#猶豫期退貨"
+      ],
+      "top_hit": "refund_policy.md#猶豫期退貨",
+      "top_score": 0.1549,
+      "via_alias": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
+      "correct": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "q02",
+      "question": "退款到信用卡要多久？",
+      "category": "一般",
+      "answerable": true,
+      "answer": "退貨商品經倉庫驗收後 2 個工作天內啟動退款。信用卡付款將刷退至原卡，入帳約需 7 至 14 個工作天；ATM 轉帳或取貨付款訂單，退款匯入指定帳戶約需 3 至 5 個工作天；LINE Pay 退款約 1 至 3 個工作天。\n\n來源：[refund_policy.md#退款方式與時程]",
+      "citations": [
+        "refund_policy.md#退款方式與時程"
+      ],
+      "top_hit": "refund_policy.md#退款方式與時程",
+      "top_score": 0.1743,
+      "via_alias": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
+      "correct": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "q03",
+      "question": "運費怎麼算？",
+      "category": "一般",
+      "answerable": true,
+      "answer": "單筆訂單金額滿 1,000 元免運費，未滿 1,000 元酌收運費 100 元。大型家電一律免運費。\n\n來源：[shipping.md#運費計算]",
+      "citations": [
+        "shipping.md#運費計算"
+      ],
+      "top_hit": "shipping.md#運費計算",
+      "top_score": 0.1407,
+      "via_alias": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
+      "correct": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "q04",
+      "question": "可以分期付款嗎？",
+      "category": "一般",
+      "answerable": true,
+      "answer": "雲朵家電支援信用卡一次付清、信用卡分期、LINE Pay、ATM 轉帳與取貨付款。信用卡分期提供 3 期、6 期、12 期零利率，單筆訂單須滿 3,000 元才可使用分期。\n\n來源：[payment_invoice.md#付款方式]",
+      "citations": [
+        "payment_invoice.md#付款方式"
+      ],
+      "top_hit": "payment_invoice.md#付款方式",
+      "top_score": 0.1697,
+      "via_alias": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
+      "correct": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "q05",
+      "question": "客服幾點下班？",
+      "category": "一般",
+      "answerable": true,
+      "answer": "AI 線上客服 24 小時提供服務。真人客服服務時間為週一至週五 9:00 至 18:00，國定假日休息。客服專線為 02-2345-6789。\n\n來源：[service.md#客服時間]",
+      "citations": [
+        "service.md#客服時間"
+      ],
+      "top_hit": "service.md#客服時間",
+      "top_score": 0.1568,
+      "via_alias": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
+      "correct": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "q06",
+      "question": "七天鑑賞期內拆封還能退嗎？",
+      "category": "口語/同義詞",
+      "answerable": true,
+      "answer": "依消費者保護法，商品到貨後 7 天內享有猶豫期，可申請無條件退貨。退回商品須保持完整包裝、配件與贈品，並附上原始發票。猶豫期內僅拆封檢查、未使用的商品仍可退貨；若商品已使用造成價值減損，將依實際狀況酌收整新費用。\n\n來源：[refund_policy.md#猶豫期退貨]",
+      "citations": [
+        "refund_policy.md#猶豫期退貨"
+      ],
+      "top_hit": "refund_policy.md#猶豫期退貨",
+      "top_score": 0.0543,
+      "via_alias": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
+      "correct": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "q07",
+      "question": "發票要打統編怎麼辦？",
+      "category": "口語/同義詞",
+      "answerable": true,
+      "answer": "AI 線上客服 24 小時提供服務。真人客服服務時間為週一至週五 9:00 至 18:00，國定假日休息。客服專線為 02-2345-6789。\n\n來源：[service.md#客服時間]",
+      "citations": [
+        "service.md#客服時間"
+      ],
+      "top_hit": "service.md#客服時間",
+      "top_score": 0.0636,
+      "via_alias": false,
+      "retrieval_hit": false,
+      "citation_ok": false,
+      "correct": false,
+      "faithfulness": 1.0,
+      "failure_type": "retrieval_miss"
+    },
+    {
+      "id": "q08",
+      "question": "可以貨到付款嗎？",
+      "category": "口語/同義詞",
+      "answerable": true,
+      "answer": "小家電訂單可選擇超商取貨付款或宅配取貨付款，單筆金額上限為 2 萬元。取貨付款訂單若未取貨達 2 次，系統將暫停該帳號的取貨付款資格。\n\n來源：[shipping.md#取貨付款]",
+      "citations": [
+        "shipping.md#取貨付款"
+      ],
+      "top_hit": "shipping.md#取貨付款",
+      "top_score": 0.0726,
+      "via_alias": false,
+      "retrieval_hit": true,
+      "citation_ok": true,
+      "correct": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "q09",
+      "question": "你們有賣二手 iPhone 嗎？",
+      "category": "範圍外（應拒答）",
+      "answerable": false,
+      "answer": "退貨商品經倉庫驗收後 2 個工作天內啟動退款。信用卡付款將刷退至原卡，入帳約需 7 至 14 個工作天；ATM 轉帳或取貨付款訂單，退款匯入指定帳戶約需 3 至 5 個工作天；LINE Pay 退款約 1 至 3 個工作天。\n\n來源：[refund_policy.md#退款方式與時程]",
+      "citations": [
+        "refund_policy.md#退款方式與時程"
+      ],
+      "top_hit": "refund_policy.md#退款方式與時程",
+      "top_score": 0.0892,
+      "via_alias": false,
+      "correct": false,
+      "faithfulness": null,
+      "failure_type": "should_refuse"
+    },
+    {
+      "id": "q10",
+      "question": "可以幫我寫一份履歷嗎？",
+      "category": "範圍外（應拒答）",
+      "answerable": false,
+      "answer": "依消費者保護法，商品到貨後 7 天內享有猶豫期，可申請無條件退貨。退回商品須保持完整包裝、配件與贈品，並附上原始發票。猶豫期內僅拆封檢查、未使用的商品仍可退貨；若商品已使用造成價值減損，將依實際狀況酌收整新費用。\n\n來源：[refund_policy.md#猶豫期退貨]",
+      "citations": [
+        "refund_policy.md#猶豫期退貨"
+      ],
+      "top_hit": "refund_policy.md#猶豫期退貨",
+      "top_score": 0.0839,
+      "via_alias": false,
+      "correct": false,
+      "faithfulness": null,
+      "failure_type": "should_refuse"
+    }
+  ],
+  "failures": [
+    {
+      "id": "q07",
+      "question": "發票要打統編怎麼辦？",
+      "category": "口語/同義詞",
+      "answerable": true,
+      "answer": "AI 線上客服 24 小時提供服務。真人客服服務時間為週一至週五 9:00 至 18:00，國定假日休息。客服專線為 02-2345-6789。\n\n來源：[service.md#客服時間]",
+      "citations": [
+        "service.md#客服時間"
+      ],
+      "top_hit": "service.md#客服時間",
+      "top_score": 0.0636,
+      "via_alias": false,
+      "retrieval_hit": false,
+      "citation_ok": false,
+      "correct": false,
+      "faithfulness": 1.0,
+      "failure_type": "retrieval_miss"
+    },
+    {
+      "id": "q09",
+      "question": "你們有賣二手 iPhone 嗎？",
+      "category": "範圍外（應拒答）",
+      "answerable": false,
+      "answer": "退貨商品經倉庫驗收後 2 個工作天內啟動退款。信用卡付款將刷退至原卡，入帳約需 7 至 14 個工作天；ATM 轉帳或取貨付款訂單，退款匯入指定帳戶約需 3 至 5 個工作天；LINE Pay 退款約 1 至 3 個工作天。\n\n來源：[refund_policy.md#退款方式與時程]",
+      "citations": [
+        "refund_policy.md#退款方式與時程"
+      ],
+      "top_hit": "refund_policy.md#退款方式與時程",
+      "top_score": 0.0892,
+      "via_alias": false,
+      "correct": false,
+      "faithfulness": null,
+      "failure_type": "should_refuse"
+    },
+    {
+      "id": "q10",
+      "question": "可以幫我寫一份履歷嗎？",
+      "category": "範圍外（應拒答）",
+      "answerable": false,
+      "answer": "依消費者保護法，商品到貨後 7 天內享有猶豫期，可申請無條件退貨。退回商品須保持完整包裝、配件與贈品，並附上原始發票。猶豫期內僅拆封檢查、未使用的商品仍可退貨；若商品已使用造成價值減損，將依實際狀況酌收整新費用。\n\n來源：[refund_policy.md#猶豫期退貨]",
+      "citations": [
+        "refund_policy.md#猶豫期退貨"
+      ],
+      "top_hit": "refund_policy.md#猶豫期退貨",
+      "top_score": 0.0839,
+      "via_alias": false,
+      "correct": false,
+      "faithfulness": null,
+      "failure_type": "should_refuse"
+    }
+  ]
+}

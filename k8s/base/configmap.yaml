@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cs-agent-config
+data:
+  LLM_PROVIDER: offline
+  AGENT_MODE: multi
+  MAX_STEPS: "6"
+  GUARDRAILS: "on"
+  MCP_TRANSPORT: http
+  MCP_URL: http://cs-agent-mcp:8100/mcp

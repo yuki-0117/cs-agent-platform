@@ -1,0 +1,12 @@
+$ kustomize build k8s/overlays/dev | kubeconform -strict -summary -kubernetes-version 1.30.0
+# kustomize v5.4.3, kubeconform v0.6.7, 2026-12-21 15:14 CST
+stdin - Namespace cs-agent is valid
+stdin - ConfigMap cs-agent-config is valid
+stdin - PersistentVolumeClaim cs-agent-api-data is valid
+stdin - Service cs-agent-mcp is valid
+stdin - Service cs-agent-api is valid
+stdin - PersistentVolumeClaim cs-agent-mcp-data is valid
+stdin - NetworkPolicy mcp-only-from-api is valid
+stdin - Deployment cs-agent-api is valid
+stdin - Deployment cs-agent-mcp is valid
+Summary: 9 resources found parsing stdin - Valid: 9, Invalid: 0, Errors: 0, Skipped: 0

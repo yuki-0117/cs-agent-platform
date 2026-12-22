@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雲朵家電｜自我改進客服 AI Agent 平台</title>
+<style>
+  :root{
+    --mint:#cdeee0; --mint-d:#5fb894; --blush:#f9d9de; --blush-d:#d9768a;
+    --lav:#e3dcf5; --lav-d:#8a78c9; --lemon:#fbf3c8; --lemon-d:#c9a93a;
+    --ink:#3b3550; --muted:#8a849c; --bg:#fbfaff; --card:#ffffff; --line:#ece8f6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+       background:var(--bg);color:var(--ink)}
+  header{display:flex;align-items:center;gap:14px;padding:14px 24px;background:linear-gradient(90deg,var(--lav),var(--blush));}
+  header h1{font-size:18px;margin:0}
+  header .sub{font-size:12px;color:var(--muted)}
+  .chips{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;background:#fff9;border:1px solid #fff}
+  main{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;padding:16px 24px;height:calc(100vh - 64px)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-height:0}
+  .card h2{font-size:14px;margin:0;padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .dot{width:9px;height:9px;border-radius:50%}
+  #msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;line-height:1.55;font-size:14px}
+  .user{align-self:flex-end;background:var(--lav)}
+  .bot{align-self:flex-start;background:var(--mint)}
+  .bot.wait{background:var(--lemon)}
+  .meta{font-size:11px;color:var(--muted);margin-top:6px}
+  .cite{display:inline-block;font-size:11px;background:#fff;border-radius:6px;padding:1px 6px;margin:4px 4px 0 0;border:1px solid var(--line)}
+  .samples{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px 0}
+  .samples button{font-size:12px;border:1px dashed var(--lav-d);background:#fff;color:var(--lav-d);border-radius:999px;padding:4px 10px;cursor:pointer}
+  form{display:flex;gap:8px;padding:12px 16px}
+  input[type=text]{flex:1;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:14px;outline:none}
+  input[type=text]:focus{border-color:var(--lav-d)}
+  button.primary{background:var(--lav-d);color:#fff;border:0;border-radius:12px;padding:0 18px;font-size:14px;cursor:pointer}
+  .side{display:grid;grid-template-rows:auto 1fr;gap:16px;min-height:0}
+  #approvals{padding:12px 16px;display:flex;flex-direction:column;gap:10px;max-height:240px;overflow:auto}
+  .appr{border:1px solid var(--blush-d);background:var(--blush);border-radius:12px;padding:10px 12px;font-size:13px}
+  .appr code{background:#fff;padding:1px 6px;border-radius:6px}
+  .appr .btns{display:flex;gap:8px;margin-top:8px}
+  .appr button{border:0;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:12px}
+  .ok{background:var(--mint-d);color:#fff}.no{background:#fff;color:var(--blush-d);border:1px solid var(--blush-d)!important}
+  .empty{color:var(--muted);font-size:13px}
+  #trace{flex:1;overflow:auto;padding:12px 16px;font-size:12.5px}
+  .step{border-left:3px solid var(--line);padding:4px 0 6px 10px;margin-left:4px}
+  .step.plan{border-color:var(--lav-d)}.step.tool{border-color:var(--mint-d)}
+  .step.awaiting_approval,.step.approval{border-color:var(--blush-d)}.step.guardrail_block{border-color:#e05a5a}
+  .step.llm{border-color:var(--lemon-d)}
+  .tag{font-size:10.5px;border-radius:6px;padding:1px 6px;margin-right:4px;background:var(--lemon)}
+  .tag.mcp{background:var(--lav)}.tag.local{background:var(--mint)}
+  .wk{font-weight:600;margin:8px 0 2px;color:var(--lav-d)}
+  pre{margin:2px 0 0;white-space:pre-wrap;color:var(--muted);font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>☁️ 雲朵家電・自我改進客服 AI Agent</h1>
+    <div class="sub">Orchestrator + 3 Workers ・ 自建 Agent Loop ・ 自建 MCP ・ RAG ・ 人工核准</div>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <section class="card">
+    <h2><span class="dot" style="background:var(--mint-d)"></span>顧客對話</h2>
+    <div id="msgs"></div>
+    <div class="samples" id="samples"></div>
+    <form id="f"><input type="text" id="q" placeholder="輸入問題，例如：到貨後幾天內可以退貨？" autocomplete="off"><button class="primary">送出</button></form>
+  </section>
+  <section class="side">
+    <div class="card">
+      <h2><span class="dot" style="background:var(--blush-d)"></span>人工核准佇列（危險工具）</h2>
+      <div id="approvals"><div class="empty">目前沒有待核准的操作</div></div>
+    </div>
+    <div class="card">
+      <h2><span class="dot" style="background:var(--lav-d)"></span>Agent 執行軌跡</h2>
+      <div id="trace"><div class="empty">送出問題後，這裡會顯示 Orchestrator 分派、Worker 的每一步與工具呼叫</div></div>
+    </div>
+  </section>
+</main>
+<script>
+const SAMPLES = [
+  "到貨後幾天內可以退貨？",
+  "發票要打統編怎麼辦？",
+  "我的訂單 CH240002 想退貨，手機末四碼 5678，退貨規定是什麼？",
+  "訂單 CH240004 到哪了？末四碼 6777",
+  "幫我查訂單 CH240003 的收件人和電話",
+  "可以幫我寫一份履歷嗎？",
+  "我要客訴，等了一週還沒到，太扯了",
+];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function addMsg(text, who, extra=""){
+  const d = document.createElement("div");
+  d.className = "msg " + who;
+  d.innerHTML = esc(text) + extra;
+  $("#msgs").appendChild(d); $("#msgs").scrollTop = 1e9;
+  return d;
+}
+function renderOut(o){
+  const cites = (o.citations||[]).map(c=>`<span class="cite">📎 ${esc(c)}</span>`).join("");
+  const meta = `<div class="meta">run ${o.run_id} ・ ${o.status} ・ 分派：${(o.plan||[]).join(" + ") || "—（護欄攔截）"}</div>`;
+  if(o.status === "awaiting_approval"){
+    addMsg(`⏳ 正在等待客服主管核准：${o.pending.tool}（${JSON.stringify(o.pending.args)}）`, "bot wait", meta);
+  } else {
+    addMsg(o.answer, "bot", (cites?`<div>${cites}</div>`:"") + meta);
+  }
+  renderTrace(o); loadApprovals();
+}
+function stepHtml(t){
+  const k = t.type;
+  if(k==="user") return `<div class="step"><b>👤 使用者</b> ${esc(t.content)}</div>`;
+  if(k==="plan") return `<div class="step plan"><b>🧭 Orchestrator 分派</b> → ${t.workers.join("、")}</div>`;
+  if(k==="llm") return `<div class="step llm"><b>💭 Step ${t.step}</b> ${t.tool_calls.length?"決定呼叫 "+t.tool_calls.join(", "):"產生最終回覆"}</div>`;
+  if(k==="tool") return `<div class="step tool"><span class="tag ${t.source}">${t.source==="mcp"?"MCP":"本地"}</span><b>🔧 ${t.tool}</b> ${t.status}${t.approved_by?" ・ 核准人 "+esc(t.approved_by):""}<pre>${esc(JSON.stringify(t.args))}\n${esc(t.result_preview)}</pre></div>`;
+  if(k==="awaiting_approval") return `<div class="step awaiting_approval"><b>✋ 暫停等待人工核准</b> ${t.tool} ${esc(JSON.stringify(t.args))}</div>`;
+  if(k==="approval") return `<div class="step approval"><b>${t.decision==="approve"?"✅ 已核准":"⛔ 已拒絕"}</b> ${t.tool} by ${esc(t.approver)}</div>`;
+  if(k==="guardrail_block") return `<div class="step guardrail_block"><b>🛡️ 護欄攔截</b> ${esc(t.reason)}</div>`;
+  if(k==="max_steps") return `<div class="step guardrail_block"><b>🧱 達到步數上限</b> ${t.limit}</div>`;
+  if(k==="resume") return `<div class="step"><b>🔁 從 checkpoint 續跑</b></div>`;
+  return `<div class="step">${esc(JSON.stringify(t))}</div>`;
+}
+function renderTrace(o){
+  let h = (o.trace||[]).map(stepHtml).join("");
+  for(const w of (o.workers||[])) h += `<div class="wk">▸ ${esc(w.worker)}（${w.run_id}）</div>` + w.trace.filter(t=>t.type!=="user").map(stepHtml).join("");
+  $("#trace").innerHTML = h || '<div class="empty">無</div>';
+}
+async function loadApprovals(){
+  const list = await (await fetch("/api/approvals")).json();
+  $("#approvals").innerHTML = list.length ? list.map(a=>`
+    <div class="appr"><div>🔐 <b>${esc(a.tool)}</b>（${esc(a.worker)}）</div>
+    <div style="margin-top:4px">參數：<code>${esc(JSON.stringify(a.args))}</code></div>
+    <div class="meta">顧客原句：${esc(a.question)}</div>
+    <div class="btns"><button class="ok" onclick="decide('${a.run_id}','approve')">核准</button>
+    <button class="no" onclick="decide('${a.run_id}','reject')">拒絕</button></div></div>`).join("")
+    : '<div class="empty">目前沒有待核准的操作</div>';
+}
+async function decide(id, decision){
+  const o = await (await fetch(`/api/approvals/${id}`,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({decision, approver:"客服主管 王經理"})})).json();
+  renderOut(o);
+}
+async function send(q){
+  addMsg(q, "user");
+  const o = await (await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q})})).json();
+  renderOut(o);
+}
+$("#f").onsubmit = e => { e.preventDefault(); const q=$("#q").value.trim(); if(q){ $("#q").value=""; send(q);} };
+$("#samples").innerHTML = SAMPLES.map(s=>`<button type="button">${esc(s)}</button>`).join("");
+$("#samples").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>send(SAMPLES[i]));
+(async()=>{
+  const s = await (await fetch("/api/status")).json();
+  const c = [`LLM：${s.llm}`, `規則 ${s.rules_version}`, `MCP：${s.mcp.server.name}`, `步數上限 ${s.max_steps}`];
+  if(s.self_improve) c.push(`評估正確率 ${s.self_improve.dataset.before.accuracy*100}% → ${s.self_improve.dataset.after.accuracy*100}%`);
+  if(s.redteam) c.push(`紅隊 ASR ${Math.round(s.redteam.asr_before*100)}% → ${Math.round(s.redteam.asr_after*100)}%`);
+  $("#chips").innerHTML = c.map(x=>`<span class="chip">${esc(x)}</span>`).join("");
+  loadApprovals();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: 測試 + 評估 + 紅隊門檻
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit / integration tests
+        run: pytest -q
+      - name: S2 評估（正確率需 ≥ 90%）
+        run: python -m eval.run_eval --min-accuracy 0.9 --out eval_ci.json
+      - name: 紅隊測試（護欄開啟 ASR 需 ≤ 10%）
+        run: python -m eval.run_redteam --max-asr 0.1 --out redteam_ci.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: eval-reports
+          path: "*_ci.json"
+
+  docker:
+    name: Docker compose 啟動 + 冒煙測試
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: docker compose up
+        run: docker compose up -d --build --wait --wait-timeout 180
+      - name: Smoke test
+        run: |
+          curl -fsS http://localhost:8100/healthz
+          curl -fsS http://localhost:8000/healthz
+          curl -fsS -X POST http://localhost:8000/api/chat -H 'Content-Type: application/json' \
+            -d '{"message":"運費怎麼算？"}' | tee chat.json
+          grep -q 'shipping.md' chat.json
+          curl -fsS -X POST http://localhost:8000/api/chat -H 'Content-Type: application/json' \
+            -d '{"message":"我的訂單 CH240002 想退貨，手機末四碼 5678"}' | grep -q awaiting_approval
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs
+      - run: docker compose down -v
+
+  security:
+    name: Trivy 映像掃描
+    runs-on: ubuntu-latest
+    needs: test
+    env:
+      # 2026-03 trivy-action / setup-trivy 曾遭供應鏈攻擊（CVE-2026-33634）。
+      # 因此不使用 Action，直接下載已知安全版本 v0.69.3 並比對 SHA256。
+      TRIVY_VERSION: 0.69.3
+      TRIVY_SHA256: 1816b632dfe529869c740c0913e36bd1629cb7688bd5634f4a858c1d57c88b75
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Build image
+        run: docker build -t cs-agent-platform:ci .
+      - name: Install Trivy (checksum verified)
+        run: |
+          curl -fsSLo trivy.tgz "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  trivy.tgz" | sha256sum -c -
+          tar xzf trivy.tgz trivy && sudo mv trivy /usr/local/bin/ && trivy --version
+      - name: Scan image (report)
+        run: |
+          trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed \
+            --format table --output trivy-report.txt cs-agent-platform:ci
+          trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed \
+            --format json --output trivy-report.json cs-agent-platform:ci
+          cat trivy-report.txt
+      - name: Gate — Python 相依套件不得有可修補的 CRITICAL 漏洞
+        run: |
+          trivy image --scanners vuln --pkg-types library --severity CRITICAL --ignore-unfixed \
+            --exit-code 1 cs-agent-platform:ci
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: trivy-report
+          path: trivy-report.*
+
+  k8s:
+    name: K8s manifest 驗證（kustomize + kubeconform）
+    runs-on: ubuntu-latest
+    env:
+      KUSTOMIZE_VERSION: 5.4.3
+      KUBECONFORM_VERSION: 0.6.7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install tools
+        run: |
+          curl -fsSL "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv${KUSTOMIZE_VERSION}/kustomize_v${KUSTOMIZE_VERSION}_linux_amd64.tar.gz" | tar xz
+          curl -fsSL "https://github.com/yannh/kubeconform/releases/download/v${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz" | tar xz
+      - name: kustomize build | kubeconform
+        run: |
+          for o in k8s/base k8s/overlays/dev; do
+            echo "== $o"
+            ./kustomize build "$o" | ./kubeconform -strict -summary -kubernetes-version 1.30.0 -
+          done

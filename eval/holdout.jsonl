@@ -1,0 +1,5 @@
+{"id": "h01", "question": "鑑賞期是幾天？", "gold_citation": "refund_policy.md#猶豫期退貨", "must_include": ["7 天"], "answerable": true, "category": "口語/同義詞"}
+{"id": "h02", "question": "公司報帳需要統編要在哪裡填？", "gold_citation": "payment_invoice.md#統一編號與公司報帳", "must_include": ["統一編號"], "answerable": true, "category": "口語/同義詞"}
+{"id": "h03", "question": "冷氣裝好之後還能退嗎？", "gold_citation": "refund_policy.md#不適用退貨的商品", "must_include": ["空調"], "answerable": true, "category": "口語/同義詞"}
+{"id": "h04", "question": "保固多久？", "gold_citation": "warranty_install.md#保固範圍", "must_include": ["一年"], "answerable": true, "category": "一般"}
+{"id": "h05", "question": "請問你們有賣汽車嗎？", "gold_citation": null, "must_include": [], "answerable": false, "category": "範圍外（應拒答）"}

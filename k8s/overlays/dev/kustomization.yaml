@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: cs-agent-platform
+    newTag: v1.0
+patches:
+  - target: {kind: ConfigMap, name: cs-agent-config}
+    patch: |-
+      - op: replace
+        path: /data/MAX_STEPS
+        value: "8"

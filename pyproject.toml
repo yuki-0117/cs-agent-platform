@@ -1,0 +1,18 @@
+[project]
+name = "cs-agent-platform"
+version = "1.0.0"
+description = "雲朵家電：可自我改進的企業客服 AI Agent 平台"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008"]

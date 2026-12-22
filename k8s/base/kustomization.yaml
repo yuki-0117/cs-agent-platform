@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: cs-agent
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: cs-agent-platform
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - mcp.yaml
+  - api.yaml
+  - networkpolicy.yaml

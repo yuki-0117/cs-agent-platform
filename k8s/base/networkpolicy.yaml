@@ -1,0 +1,15 @@
+# 治理：只有 api Pod 可以連到 MCP server（訂單系統），其他 Pod 一律拒絕
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mcp-only-from-api
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: cs-agent-mcp}
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: cs-agent-api}
+      ports:
+        - {protocol: TCP, port: 8100}
