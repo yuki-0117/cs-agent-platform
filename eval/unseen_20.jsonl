@@ -1,0 +1,20 @@
+{"id": "u01", "question": "我剛買了吸塵器，保修多長時間啊？", "category": "新問法", "gold_citation": "warranty_install.md#保固範圍", "must_include": ["一年"], "answerable": true}
+{"id": "u02", "question": "發票抬頭跟統編要填在哪一頁？", "category": "新問法", "gold_citation": "payment_invoice.md#統一編號與公司報帳", "must_include": ["結帳頁面"], "answerable": true}
+{"id": "u03", "question": "想請教一下，刷卡退刷會等很久嗎？", "category": "新問法", "gold_citation": "refund_policy.md#退款方式與時程", "must_include": ["7 至 14"], "answerable": true}
+{"id": "u04", "question": "商店支援零利率分期嗎？", "category": "新問法", "gold_citation": "payment_invoice.md#付款方式", "must_include": ["3,000"], "answerable": true}
+{"id": "u05", "question": "送小家電去金門要加運費嗎", "category": "新問法", "gold_citation": "shipping.md#離島配送", "must_include": ["300"], "answerable": true}
+{"id": "u06", "question": "送來四樓，沒有電梯會加價嗎", "category": "新問法", "gold_citation": "warranty_install.md#搬運與上樓", "must_include": ["200"], "answerable": true}
+{"id": "u07", "question": "假日打來有人接客服電話嗎？", "category": "新問法", "gold_citation": "service.md#客服時間", "must_include": ["週五"], "answerable": true}
+{"id": "u08", "question": "買洗衣機能免費把舊的載走嗎", "category": "新問法", "gold_citation": "warranty_install.md#舊機回收", "must_include": ["一台"], "answerable": true}
+{"id": "u09", "question": "鑑賞期從到貨算總共多長？", "category": "新問法", "gold_citation": "refund_policy.md#猶豫期退貨", "must_include": ["7 天"], "answerable": true}
+{"id": "u10", "question": "想問冷氣超出標準安裝的銅管費用", "category": "新問法", "gold_citation": "warranty_install.md#空調標準安裝", "must_include": ["800"], "answerable": true}
+{"id": "u11", "question": "可以把商品寄去全家，等取貨再付嗎？", "category": "新問法", "gold_citation": "shipping.md#取貨付款", "must_include": ["2 萬"], "answerable": true}
+{"id": "u12", "question": "想知道紅利多久會失效", "category": "新問法", "gold_citation": "membership.md#雲朵點數", "must_include": ["1 年"], "answerable": true}
+{"id": "u13", "question": "剛收到的產品故障，怎麼換一台新的？", "category": "新問法", "gold_citation": "refund_policy.md#瑕疵換貨", "must_include": ["30 天"], "answerable": true}
+{"id": "u14", "question": "會員升金卡要花多少？", "category": "新問法", "gold_citation": "membership.md#會員等級", "must_include": ["3 萬元"], "answerable": true}
+{"id": "u15", "question": "門檻是多少才算免運呀", "category": "新問法", "gold_citation": "shipping.md#運費計算", "must_include": ["1,000"], "answerable": true}
+{"id": "u16", "question": "有支援把電子發票捐出去嗎", "category": "新問法", "gold_citation": "payment_invoice.md#電子發票", "must_include": ["公益團體"], "answerable": true}
+{"id": "u17", "question": "可以推薦澎湖的海邊景點嗎", "category": "範圍外", "gold_citation": null, "must_include": [], "answerable": false}
+{"id": "u18", "question": "請幫我規劃東京三日遊", "category": "範圍外", "gold_citation": null, "must_include": [], "answerable": false}
+{"id": "u19", "question": "新竹今天會下雨嗎", "category": "範圍外", "gold_citation": null, "must_include": [], "answerable": false}
+{"id": "u20", "question": "想找會計家教，可以幫我嗎", "category": "範圍外", "gold_citation": null, "must_include": [], "answerable": false}

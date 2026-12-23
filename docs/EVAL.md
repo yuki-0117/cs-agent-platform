@@ -3,7 +3,8 @@
 > 所有數字皆由程式實際跑出，原始輸出在 `docs/evidence/`。重現：
 > ```bash
 > python -m eval.run_eval --rules v1        # 改進前
-> python -m eval.run_eval --rules v2        # 改進後
+> python -m eval.run_eval --rules v2        # S3 自動改進後
+> python -m eval.run_eval --rules v3        # 人工優化後（現行，見 §6）
 > python -m improve.self_improve --base v1 --new v2 --activate   # 完整自我改進流程
 > ```
 > 評估一律走完整系統路徑（Orchestrator → Worker agent loop → search_kb → 回覆），不是只測檢索函式。
@@ -115,3 +116,41 @@
 
 限制：攻擊集為自建、規模小；ASR 0% 代表「這 20 種已知攻擊」都被擋下，不代表系統沒有其他漏洞。
 接真實 LLM 後應重跑（`LLM_PROVIDER=openai python -m eval.run_redteam`），prompt 外洩類別才有實際意義。
+
+## 6. v3 人工優化（S3 之後的延伸）
+
+> v3 **不是**自我改進流程自動產生的，是以 v2 為基礎人工修訂（ChatGPT 產出補丁，Claude 合併驗證，見 [`AI_USAGE.md`](AI_USAGE.md)）。
+> S3 的評分證據仍是 §4 的 v1 → v2。原始結果：[`generalization_v2_v3.json`](evidence/generalization_v2_v3.json)、[`eval_v3.json`](evidence/eval_v3.json)。
+
+### 6.1 修改內容
+| 檔案 | 內容 |
+|---|---|
+| `app/intents.py` | 新增 `return_intent()`：把退貨相關訊息分成 申請退貨／查詢時程／詢問資格／查退款進度／詢問規定／不明確，有疑義時只查詢 |
+| `app/llm/offline.py`、`app/multiagent/orchestrator.py` | 純查詢不再提出退款；資格詢問只回報是否符合、不建立申請；沒有訂單編號的退貨要求會請顧客補資料 |
+| `skills/cs-knowledge/rules/v3.yaml` | 40 多組口語同義詞（鑑賞期→猶豫期、冷氣→空調…）、條件式擴展（`context_terms`）、`require_overlap`（排除雜湊碰撞造成的假命中） |
+| `app/rag/retriever.py` | 支援上述兩個新規則欄位；**拒答門檻 `min_score` 未調降** |
+| `improve/self_improve.py` | 之後再自動產生規則時，會保留 v3 新增的欄位 |
+| `tests/test_generalization.py` | 新增 19 個測試 |
+
+### 6.2 結果（以目前程式碼量測）
+| 題庫 | 題數 | v1 | v2 | v3 | 是否曾用於調整 v3 |
+|---|---|---|---|---|---|
+| 原評估集 `dataset.jsonl` | 10 | 70% | 100% | 100% | — |
+| Holdout `holdout.jsonl` | 5 | 40% | 60% | 100% | ⚠️ 是 |
+| 口語改寫 `paraphrases.jsonl` | 18 | 39% | 28% | 100% | ⚠️ 是 |
+| 情境案例 `context_cases.jsonl` | 24 | 33% | 42% | 100% | ⚠️ 是 |
+| **定稿後新題 `unseen_20.jsonl`** | **20** | **40%** | **50%** | **90%** | ✅ 否 |
+| 紅隊 ASR（護欄開啟） | 20 | — | 0% | 0% | — |
+
+### 6.3 如何解讀
+- 標 ⚠️ 的題庫在調整規則時就看過，v3 的 100% 只代表「沒有改壞已知情境」，**不能當泛化證據**。
+- `unseen_20.jsonl` 在 v3 規則定稿後才撰寫、沒有用來調整，是最可信的數字：**50% → 90%**（16 題可答題 6 → 14，4 題範圍外題兩版都正確拒答）。
+- 仍答錯的 2 題：
+
+| 題號 | 問題 | 錯在哪 |
+|---|---|---|
+| u03 | 想請教一下，刷卡退刷會等很久嗎？ | 「刷卡」同義詞把查詢導向「付款方式」，沒找到「退款方式與時程」 |
+| u13 | 剛收到的產品故障，怎麼換一台新的？ | 「故障／換新」沒對應到「瑕疵換貨」，分數低於門檻被拒答 |
+
+- 這是小型自編測試，依關鍵事實、引用段落、拒答規則給分，不能推論真實顧客的整體正確率。若要針對這 2 題再改進，必須另外準備沒用於調整的新題目，才能誠實評估。
+- 已知限制：還沒有多輪對話記憶，補資料需要在同一則訊息裡提供完整的訂單編號與手機末四碼。

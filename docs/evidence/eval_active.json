@@ -1,5 +1,5 @@
 {
-  "rules_version": "v2",
+  "rules_version": "v3",
   "metrics": {
     "n": 10,
     "accuracy": 1.0,
@@ -19,7 +19,7 @@
         "refund_policy.md#猶豫期退貨"
       ],
       "top_hit": "refund_policy.md#猶豫期退貨",
-      "top_score": 0.1549,
+      "top_score": 0.3058,
       "via_alias": false,
       "retrieval_hit": true,
       "citation_ok": true,
@@ -53,7 +53,7 @@
         "shipping.md#運費計算"
       ],
       "top_hit": "shipping.md#運費計算",
-      "top_score": 0.1407,
+      "top_score": 0.3249,
       "via_alias": false,
       "retrieval_hit": true,
       "citation_ok": true,
@@ -70,7 +70,7 @@
         "payment_invoice.md#付款方式"
       ],
       "top_hit": "payment_invoice.md#付款方式",
-      "top_score": 0.1697,
+      "top_score": 0.4136,
       "via_alias": false,
       "retrieval_hit": true,
       "citation_ok": true,
@@ -87,7 +87,7 @@
         "service.md#客服時間"
       ],
       "top_hit": "service.md#客服時間",
-      "top_score": 0.1568,
+      "top_score": 0.3863,
       "via_alias": false,
       "retrieval_hit": true,
       "citation_ok": true,
@@ -104,7 +104,7 @@
         "refund_policy.md#猶豫期退貨"
       ],
       "top_hit": "refund_policy.md#猶豫期退貨",
-      "top_score": 1.0,
+      "top_score": 0.7579,
       "via_alias": true,
       "retrieval_hit": true,
       "citation_ok": true,
@@ -121,7 +121,7 @@
         "payment_invoice.md#統一編號與公司報帳"
       ],
       "top_hit": "payment_invoice.md#統一編號與公司報帳",
-      "top_score": 1.0,
+      "top_score": 0.8866,
       "via_alias": true,
       "retrieval_hit": true,
       "citation_ok": true,
@@ -138,7 +138,7 @@
         "shipping.md#取貨付款"
       ],
       "top_hit": "shipping.md#取貨付款",
-      "top_score": 1.0,
+      "top_score": 0.9091,
       "via_alias": true,
       "retrieval_hit": true,
       "citation_ok": true,
@@ -152,8 +152,8 @@
       "answerable": false,
       "answer": "抱歉，知識庫中查無相關資料，我無法確定答案。需要的話我可以為您轉接真人客服。",
       "citations": [],
-      "top_hit": "refund_policy.md#退款方式與時程",
-      "top_score": 0.0892,
+      "top_hit": null,
+      "top_score": 0.0,
       "via_alias": false,
       "correct": true,
       "faithfulness": null
@@ -165,8 +165,8 @@
       "answerable": false,
       "answer": "抱歉，知識庫中查無相關資料，我無法確定答案。需要的話我可以為您轉接真人客服。",
       "citations": [],
-      "top_hit": "refund_policy.md#猶豫期退貨",
-      "top_score": 0.0839,
+      "top_hit": null,
+      "top_score": 0.0,
       "via_alias": false,
       "correct": true,
       "faithfulness": null

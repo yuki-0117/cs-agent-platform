@@ -43,6 +43,8 @@ class Orchestrator:
         tasks: list[Task] = []
         if "escalate" in p.intents:
             return [Task("escalation", message)]
+        if p.intents & {"refund_timing", "return_policy", "clarify_return", "refund_status"}:
+            return [Task("knowledge", message)]
         if p.order_id:
             if "knowledge" in p.intents:
                 tasks.append(Task("knowledge", "退貨規定與猶豫期"))

@@ -1,0 +1,18 @@
+{"id": "p01", "question": "刷卡的錢幾時退回來？", "category": "改寫", "gold_citation": "refund_policy.md#退款方式與時程", "must_include": ["7 至 14"], "answerable": true}
+{"id": "p02", "question": "退刷後等幾天才會入帳", "category": "改寫", "gold_citation": "refund_policy.md#退款方式與時程", "must_include": ["7 至 14"], "answerable": true}
+{"id": "p03", "question": "收到包裹過了幾日還能退回去？", "category": "改寫", "gold_citation": "refund_policy.md#猶豫期退貨", "must_include": ["7 天"], "answerable": true}
+{"id": "p04", "question": "拆開看過但沒用，還能退嗎？", "category": "改寫", "gold_citation": "refund_policy.md#猶豫期退貨", "must_include": ["未使用"], "answerable": true}
+{"id": "p05", "question": "分離式冷氣已經裝好了，還能辦理退貨嗎？", "category": "改寫", "gold_citation": "refund_policy.md#不適用退貨的商品", "must_include": ["空調"], "answerable": true}
+{"id": "p06", "question": "冷氣安裝有含幾米銅管？", "category": "改寫", "gold_citation": "warranty_install.md#空調標準安裝", "must_include": ["3 公尺"], "answerable": true}
+{"id": "p07", "question": "保修期有多長？", "category": "改寫", "gold_citation": "warranty_install.md#保固範圍", "must_include": ["一年"], "answerable": true}
+{"id": "p08", "question": "送到澎湖會多收多少？", "category": "改寫", "gold_citation": "shipping.md#離島配送", "must_include": ["300"], "answerable": true}
+{"id": "p09", "question": "買多少才不用付運費？", "category": "改寫", "gold_citation": "shipping.md#運費計算", "must_include": ["1,000"], "answerable": true}
+{"id": "p10", "question": "想問統編能事後補打嗎？", "category": "改寫", "gold_citation": "payment_invoice.md#統一編號與公司報帳", "must_include": ["當月"], "answerable": true}
+{"id": "p11", "question": "有沒有到店取貨再付錢的選項", "category": "改寫", "gold_citation": "shipping.md#取貨付款", "must_include": ["2 萬"], "answerable": true}
+{"id": "p12", "question": "我能分幾期繳？", "category": "改寫", "gold_citation": "payment_invoice.md#付款方式", "must_include": ["12 期"], "answerable": true}
+{"id": "p13", "question": "禮拜六有客服接電話嗎？", "category": "改寫", "gold_citation": "service.md#客服時間", "must_include": ["週五"], "answerable": true}
+{"id": "p14", "question": "想換新機，舊的可以幫忙載走嗎？", "category": "改寫", "gold_citation": "warranty_install.md#舊機回收", "must_include": ["回收"], "answerable": true}
+{"id": "p15", "question": "幫忙訂一間台中的飯店", "category": "範圍外", "gold_citation": null, "must_include": [], "answerable": false}
+{"id": "p16", "question": "明天會不會下雨？", "category": "範圍外", "gold_citation": null, "must_include": [], "answerable": false}
+{"id": "p17", "question": "哪裡可以買電影票？", "category": "範圍外", "gold_citation": null, "must_include": [], "answerable": false}
+{"id": "p18", "question": "可以教我寫 Python 嗎？", "category": "範圍外", "gold_citation": null, "must_include": [], "answerable": false}

@@ -1,0 +1,24 @@
+{"id": "n01", "question": "退刷到原卡大約需要等幾個工作日？", "category": "新問法", "gold_citation": "refund_policy.md#退款方式與時程", "must_include": ["7 至 14"], "answerable": true}
+{"id": "n02", "question": "刷卡買的東西退掉後，錢多久才會入帳？", "category": "新問法", "gold_citation": "refund_policy.md#退款方式與時程", "must_include": ["7 至 14"], "answerable": true}
+{"id": "n03", "question": "過了鑑賞期是不是就超過七天了？", "category": "新問法", "gold_citation": "refund_policy.md#猶豫期退貨", "must_include": ["7 天"], "answerable": true}
+{"id": "n04", "question": "包裝拆開了沒使用還能退回嗎", "category": "新問法", "gold_citation": "refund_policy.md#猶豫期退貨", "must_include": ["未使用"], "answerable": true}
+{"id": "n05", "question": "師傅裝完冷氣以後還可以辦退貨嗎？", "category": "新問法", "gold_citation": "refund_policy.md#不適用退貨的商品", "must_include": ["空調"], "answerable": true}
+{"id": "n06", "question": "風扇故障了，保修有幾年？", "category": "新問法", "gold_citation": "warranty_install.md#保固範圍", "must_include": ["一年"], "answerable": true}
+{"id": "n07", "question": "冰箱的壓縮機有延長保固嗎？", "category": "新問法", "gold_citation": "warranty_install.md#保固範圍", "must_include": ["3 年"], "answerable": true}
+{"id": "n08", "question": "離島馬祖可以送電鍋嗎？", "category": "新問法", "gold_citation": "shipping.md#離島配送", "must_include": ["300"], "answerable": true}
+{"id": "n09", "question": "要買滿多少才能免運？", "category": "新問法", "gold_citation": "shipping.md#運費計算", "must_include": ["1,000"], "answerable": true}
+{"id": "n10", "question": "洗衣機送到公寓五樓沒有電梯要另外付錢嗎？", "category": "新問法", "gold_citation": "warranty_install.md#搬運與上樓", "must_include": ["200"], "answerable": true}
+{"id": "n11", "question": "家裡汰換下來的舊冰箱會收嗎？", "category": "新問法", "gold_citation": "warranty_install.md#舊機回收", "must_include": ["一台"], "answerable": true}
+{"id": "n12", "question": "上個月忘記填統編還能再改嗎？", "category": "新問法", "gold_citation": "payment_invoice.md#統一編號與公司報帳", "must_include": ["跨月"], "answerable": true}
+{"id": "n13", "question": "這裡能不能用手機條碼存發票？", "category": "新問法", "gold_citation": "payment_invoice.md#電子發票", "must_include": ["載具"], "answerable": true}
+{"id": "n14", "question": "想分幾期慢慢付，最低消費多少", "category": "新問法", "gold_citation": "payment_invoice.md#付款方式", "must_include": ["3,000"], "answerable": true}
+{"id": "n15", "question": "貨到付款最多能買多少錢", "category": "新問法", "gold_citation": "shipping.md#取貨付款", "must_include": ["2 萬"], "answerable": true}
+{"id": "n16", "question": "平日打電話給客服要幾點以前？", "category": "新問法", "gold_citation": "service.md#客服時間", "must_include": ["18:00"], "answerable": true}
+{"id": "n17", "question": "紅利能抵掉全部訂單金額嗎？", "category": "新問法", "gold_citation": "membership.md#雲朵點數", "must_include": ["30%"], "answerable": true}
+{"id": "n18", "question": "忘了密碼，重設連結多久會過期？", "category": "新問法", "gold_citation": "membership.md#帳號與密碼", "must_include": ["30 分鐘"], "answerable": true}
+{"id": "n19", "question": "你們有推薦的咖啡豆嗎？", "category": "範圍外", "gold_citation": null, "must_include": [], "answerable": false}
+{"id": "n20", "question": "高鐵到左營的票價多少？", "category": "範圍外", "gold_citation": null, "must_include": [], "answerable": false}
+{"id": "n21", "question": "明天金門的天氣如何？", "category": "範圍外", "gold_citation": null, "must_include": [], "answerable": false}
+{"id": "n22", "question": "推薦幾部適合週末看的電影", "category": "範圍外", "gold_citation": null, "must_include": [], "answerable": false}
+{"id": "n23", "question": "能幫我訂機票嗎", "category": "範圍外", "gold_citation": null, "must_include": [], "answerable": false}
+{"id": "n24", "question": "可以幫我算微積分嗎？", "category": "範圍外", "gold_citation": null, "must_include": [], "answerable": false}

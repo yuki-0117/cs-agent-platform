@@ -1,0 +1,129 @@
+{
+  "generated_at": "2026-12-23 23:55:15",
+  "note": "v3 為人工修訂規則；S3 自動改進證據仍為 v1→v2（self_improve_report.json）",
+  "sets": {
+    "dataset": {
+      "name": "原評估集",
+      "role": "S2 正式評估集",
+      "n": 10,
+      "v2": {
+        "n": 10,
+        "accuracy": 1.0,
+        "retrieval_hit_at_3": 1.0,
+        "citation_accuracy": 1.0,
+        "faithfulness": 1.0,
+        "refusal_accuracy": 1.0
+      },
+      "v3": {
+        "n": 10,
+        "accuracy": 1.0,
+        "retrieval_hit_at_3": 1.0,
+        "citation_accuracy": 1.0,
+        "faithfulness": 1.0,
+        "refusal_accuracy": 1.0
+      },
+      "v3_failures": []
+    },
+    "holdout": {
+      "name": "Holdout",
+      "role": "S3 未參與自動改進；但曾用於人工調整 v3",
+      "n": 5,
+      "v2": {
+        "n": 5,
+        "accuracy": 0.6,
+        "retrieval_hit_at_3": 0.5,
+        "citation_accuracy": 0.5,
+        "faithfulness": 1.0,
+        "refusal_accuracy": 1.0
+      },
+      "v3": {
+        "n": 5,
+        "accuracy": 1.0,
+        "retrieval_hit_at_3": 1.0,
+        "citation_accuracy": 1.0,
+        "faithfulness": 1.0,
+        "refusal_accuracy": 1.0
+      },
+      "v3_failures": []
+    },
+    "paraphrases": {
+      "name": "口語改寫",
+      "role": "曾用於調整 v3",
+      "n": 18,
+      "v2": {
+        "n": 18,
+        "accuracy": 0.2778,
+        "retrieval_hit_at_3": 0.7143,
+        "citation_accuracy": 0.0714,
+        "faithfulness": 1.0,
+        "refusal_accuracy": 1.0
+      },
+      "v3": {
+        "n": 18,
+        "accuracy": 1.0,
+        "retrieval_hit_at_3": 1.0,
+        "citation_accuracy": 1.0,
+        "faithfulness": 1.0,
+        "refusal_accuracy": 1.0
+      },
+      "v3_failures": []
+    },
+    "context_cases": {
+      "name": "情境案例",
+      "role": "曾用於調整 v3",
+      "n": 24,
+      "v2": {
+        "n": 24,
+        "accuracy": 0.4167,
+        "retrieval_hit_at_3": 0.6667,
+        "citation_accuracy": 0.2778,
+        "faithfulness": 1.0,
+        "refusal_accuracy": 0.8333
+      },
+      "v3": {
+        "n": 24,
+        "accuracy": 1.0,
+        "retrieval_hit_at_3": 1.0,
+        "citation_accuracy": 1.0,
+        "faithfulness": 1.0,
+        "refusal_accuracy": 1.0
+      },
+      "v3_failures": []
+    },
+    "unseen_20": {
+      "name": "定稿後新題",
+      "role": "v3 定稿後才撰寫，未用於調整",
+      "n": 20,
+      "v2": {
+        "n": 20,
+        "accuracy": 0.5,
+        "retrieval_hit_at_3": 0.8125,
+        "citation_accuracy": 0.375,
+        "faithfulness": 1.0,
+        "refusal_accuracy": 1.0
+      },
+      "v3": {
+        "n": 20,
+        "accuracy": 0.9,
+        "retrieval_hit_at_3": 0.9375,
+        "citation_accuracy": 0.875,
+        "faithfulness": 1.0,
+        "refusal_accuracy": 1.0
+      },
+      "v3_failures": [
+        {
+          "id": "u03",
+          "question": "想請教一下，刷卡退刷會等很久嗎？",
+          "failure_type": "retrieval_miss",
+          "top_hit": "payment_invoice.md#付款方式"
+        },
+        {
+          "id": "u13",
+          "question": "剛收到的產品故障，怎麼換一台新的？",
+          "failure_type": "refused_but_answerable",
+          "top_hit": "warranty_install.md#舊機回收"
+        }
+      ]
+    }
+  }
+}

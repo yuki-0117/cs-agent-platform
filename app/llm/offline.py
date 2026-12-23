@@ -61,7 +61,14 @@ class OfflinePlanner:
 
         # 2) 訂單相關
         order_tools = {"get_order", "create_refund", "cancel_order"} & names
-        if order_tools and p.order_id:
+        if "refund" in p.intents and not p.order_id:
+            return assistant("若要申請退貨，請在同一則訊息提供退貨需求、訂單編號與手機末四碼，例如「訂單 CH240002 想退貨，手機末四碼 5678」。")
+        if "refund_status" in p.intents:
+            return assistant("目前無法查詢個別退款進度，請聯絡真人客服協助查詢。這次沒有建立新的退款申請。")
+        if "clarify_return" in p.intents:
+            return assistant("尚未建立退款申請。您是想了解退貨規定、查詢退款時間，還是申請退貨？")
+        policy_only = bool(p.intents & {"refund_timing", "return_policy"})
+        if order_tools and p.order_id and not policy_only:
             if "get_order" not in called:
                 args = {"order_id": p.order_id}
                 if p.phone_last4:
@@ -72,6 +79,10 @@ class OfflinePlanner:
                 return assistant(f"無法查詢訂單：{order['error']}")
             o = order.get("order", order)
             summary = f"訂單 {o.get('order_id')}（{o.get('items')}，金額 {o.get('amount')} 元）目前狀態：{o.get('status')}。"
+
+            if "eligibility" in p.intents:
+                result = "符合退貨資格" if o.get("refund_eligible") else "不符合退貨資格"
+                return assistant(summary + f"{result}，{o.get('refund_reason', '')}。尚未提出退款申請。")
 
             if "refund" in p.intents and "create_refund" in names:
                 if "create_refund" not in called:
@@ -106,7 +117,10 @@ class OfflinePlanner:
         # 3) 知識庫問答（RAG）
         if "search_kb" in names:
             if "search_kb" not in called:
-                return assistant(calls=[tool_call("search_kb", {"query": user})])
+                query = user
+                if p.order_id and policy_only:
+                    query = "退款方式與時程" if "refund_timing" in p.intents else "猶豫期退貨"
+                return assistant(calls=[tool_call("search_kb", {"query": query})])
             _, r = last["search_kb"]
             hits = r.get("hits") or []
             if not r.get("answerable") or not hits:

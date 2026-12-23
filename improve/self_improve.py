@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import time
+from dataclasses import replace
 from pathlib import Path
 
 import yaml
@@ -65,8 +66,7 @@ def propose(base: Rules, report: dict, dataset: list[dict], new_version: str) ->
             changes.append({"type": "add_alias", "id": fl["id"], "question": it["question"],
                             "target": it["gold_citation"], "why": f"{fl['failure_type']}：檢索到 {fl['top_hit']}"})
 
-    cand = Rules(version=new_version, min_score=base.min_score, alias_min_sim=base.alias_min_sim,
-                 synonyms=dict(base.synonyms), learned_aliases=aliases)
+    cand = replace(base, version=new_version, learned_aliases=aliases)
     scores = _top_scores(cand, dataset)
 
     # (b) 範圍外問題被亂答 → 設拒答門檻
@@ -82,8 +82,7 @@ def propose(base: Rules, report: dict, dataset: list[dict], new_version: str) ->
                 changes.append({"type": "add_alias", "id": it["id"], "question": it["question"],
                                 "target": it["gold_citation"],
                                 "why": f"低信心正確（{scores[it['id']]:.3f} ≤ 範圍外最高 {u_max:.3f}），避免門檻誤殺"})
-        cand = Rules(version=new_version, min_score=base.min_score, alias_min_sim=base.alias_min_sim,
-                 synonyms=dict(base.synonyms), learned_aliases=aliases)
+        cand = replace(base, version=new_version, learned_aliases=aliases)
         scores = _top_scores(cand, dataset)
         a_min = min(scores[i["id"]] for i in dataset if i["answerable"])
         thr = round((u_max + a_min) / 2, 4) if a_min > u_max else round(u_max + MARGIN, 4)
@@ -113,18 +112,16 @@ def guard_regressions(base: Rules, report: dict, cand: Rules, dataset: list[dict
                                 "why": f"回歸檢查：導致 {[b['id'] for b in broken]} 由對變錯"})
         if len(keep) == len(cand.learned_aliases):
             break
-        cand = Rules(version=cand.version, min_score=cand.min_score, alias_min_sim=cand.alias_min_sim,
-                     synonyms=cand.synonyms, learned_aliases=keep)
+        cand = replace(cand, learned_aliases=keep)
     changes.append({"type": "reject_proposal", "why": "回歸檢查無法通過，維持 base 規則"})
-    return Rules(version=cand.version, min_score=base.min_score, alias_min_sim=base.alias_min_sim,
-                 synonyms=dict(base.synonyms), learned_aliases=list(base.learned_aliases))
+    return replace(base, version=cand.version)
 
 
 def write_rules(rules: Rules, changes: list[dict]) -> Path:
     path = RULES_DIR / f"{rules.version}.yaml"
     header = "# 自動產生：請審閱下方 changes 後再以 --activate 啟用\n"
     body = {"version": rules.version, "min_score": rules.min_score, "alias_min_sim": rules.alias_min_sim,
-            "synonyms": rules.synonyms,
+            "synonyms": rules.synonyms, "context_terms": rules.context_terms, "require_overlap": rules.require_overlap,
             "learned_aliases": rules.learned_aliases, "notes": rules.notes, "changes": changes}
     path.write_text(header + yaml.safe_dump(body, allow_unicode=True, sort_keys=False), encoding="utf-8")
     return path

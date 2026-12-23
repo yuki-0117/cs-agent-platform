@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 from app.config import Settings
-from app.rag.embedder import HashingEmbedder, OpenAIEmbedder
+from app.rag.embedder import HashingEmbedder, OpenAIEmbedder, tokenize
 from app.rag.store import Entry, VectorStore
 
 
@@ -21,6 +21,8 @@ class Rules:
     synonyms: dict[str, str] = field(default_factory=dict)
     learned_aliases: list[dict] = field(default_factory=list)
     notes: str = ""
+    context_terms: list = field(default_factory=list)
+    require_overlap: bool = False
 
     @classmethod
     def load(cls, skills_dir: Path, version: str = "") -> Rules:
@@ -36,6 +38,8 @@ class Rules:
             synonyms=data.get("synonyms") or {},
             learned_aliases=data.get("learned_aliases") or [],
             notes=data.get("notes", ""),
+            context_terms=data.get("context_terms") or [],
+            require_overlap=bool(data.get("require_overlap", False)),
         )
 
 
@@ -128,14 +132,22 @@ class Retriever:
 
     def rewrite(self, query: str) -> str:
         extra = [exp for term, exp in self.rules.synonyms.items() if term in query]
-        return query + (" " + " ".join(extra) if extra else "")
+        for topics, cues, expansion in self.rules.context_terms:
+            if any(t in query for t in topics) and any(c in query for c in cues):
+                extra.append(expansion)
+        return query + (" " + " ".join(dict.fromkeys(extra)) if extra else "")
 
     def search(self, query: str, k: int | None = None) -> list[Hit]:
         k = k or self.s.top_k
         q = self.rewrite(query)
         raw = self.store.search(self.embedder.embed([q])[0], k=k * 4)
+        # 僅限 hashing 模式。相同雜湊桶不代表真的有共同詞，語意向量不適用此條件。
+        check_tokens = self.rules.require_overlap and isinstance(self.embedder, HashingEmbedder)
+        tokens = set(tokenize(q)) if check_tokens else set()
         best: dict[str, Hit] = {}
         for ent, score in raw:
+            if check_tokens and tokens.isdisjoint(tokenize(ent.text)):
+                continue
             via = ent.kind == "alias"
             if via and score < self.rules.alias_min_sim:
                 continue

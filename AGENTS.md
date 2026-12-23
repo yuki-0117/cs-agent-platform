@@ -28,7 +28,7 @@ docker compose up --build                       # 完整啟動
 ## 規則
 - **不可**移除或繞過危險工具的人工核准；它刻意不受 `GUARDRAILS` 開關控制。
 - 改了檢索、規劃器或護欄 → 重跑 `run_eval` 與 `run_redteam`，並更新 `docs/EVAL.md` 數字。
-- 修改規則請新增版本檔（v3.yaml…），不要直接改已發佈的 v1/v2；以 `improve/self_improve.py --base v2 --new v3` 產生。
+- 修改規則請新增版本檔（v3.yaml…），不要直接改已發佈的 v1/v2/v3；以 `improve/self_improve.py --base v3 --new v4` 產生。評估新規則時，請用**沒用於調整**的題目。
 - 測試一律用 `tmp_path` 資料目錄與 `MCP_TRANSPORT=inprocess`（見 `tests/conftest.py`），不要寫入 `data/runtime/`。
 - 文件與使用者介面用繁體中文；程式識別字用英文。
 - 新增 GitHub Action 一律以 commit SHA 釘選。

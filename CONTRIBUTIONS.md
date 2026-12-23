@@ -1,5 +1,3 @@
-# 組員分工
-
 # 分工說明
 
 本專案由一人獨立完成。
@@ -19,4 +17,4 @@
 | S5 文件 | `README.md`、`docs/` |
 | 加分項目 | `app/multiagent/`、`k8s/`、`monitoring/`、`eval/run_redteam.py` |
 
-開發過程中使用 AI 工具協助，詳見 [`docs/AI_USAGE.md`](docs/AI_USAGE.md)。
+開發過程中使用 Claude 與 ChatGPT 協助，詳見 [`docs/AI_USAGE.md`](docs/AI_USAGE.md)。
