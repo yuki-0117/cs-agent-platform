@@ -5,7 +5,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
-ORDER_RE = re.compile(r"\bCH\d{6}\b", re.I)
+ORDER_RE = re.compile(r"(?<![A-Za-z0-9])CH\d{6}(?![A-Za-z0-9])",re.I)
 PHONE4_RE = re.compile(r"(?:末四碼|後四碼|末4碼|後4碼|手機末碼)\D{0,3}(\d{4})")
 AMOUNT_RE = re.compile(r"(?:退款|退|金額)\D{0,6}?(\d[\d,]{2,})\s*元")
 
